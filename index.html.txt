@@ -1,0 +1,402 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+.dd-app{
+  --cream:#fff8ee; --peach:#fde6d6; --paper:#ffffff;
+  --red:#c3101c; --red-d:#9d0b15; --green:#0c4a22; --green-l:#e6f1e6; --gold:#c9962b;
+  --ink:#23201c; --muted:#6a625a; --line:#ecdcc8; --err:#b00020; --ok:#1d6b32;
+  --radius:14px;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.55;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--peach) 0,var(--cream) 420px,var(--cream) 100%);
+  padding:24px 20px 36px;
+  border-radius:var(--radius);
+  max-width:980px;
+  margin:0 auto;
+}
+.dd-app *,.dd-app *::before,.dd-app *::after{box-sizing:border-box}
+.dd-app .btn{display:inline-block;border:0;border-radius:999px;background:var(--red);color:#fff!important;font:700 16px/1 var(--sans);
+  padding:14px 26px;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
+.dd-app .btn:hover{background:var(--red-d)}
+.dd-app .btn:active{transform:translateY(1px)}
+.dd-app .btn:focus-visible,.dd-app input:focus-visible,.dd-app select:focus-visible,.dd-app textarea:focus-visible,.dd-app .race input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.dd-app .btn.ghost{background:#fff;color:var(--green)!important;border:2px solid var(--green)}
+.dd-app .btn.ghost:hover{background:var(--green-l)}
+.dd-app .btn.sm{padding:11px 20px;font-size:15px}
+
+/* facts */
+.dd-app .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+.dd-app .fact{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.dd-app .fact b{display:block;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.dd-app .fact span{display:block;font-family:var(--serif);font-weight:700;color:var(--green);font-size:19px;line-height:1.25;margin-top:4px}
+.dd-app .fact small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.dd-app .count{color:var(--red);font-weight:700}
+
+.dd-app h2{font-family:var(--serif);font-weight:800;color:var(--green);font-size:30px;line-height:1.2;margin:34px 0 6px}
+.dd-app h2 + p.lead{margin:0 0 18px;color:var(--muted)}
+.dd-app h3{font-family:var(--serif);font-size:20px;color:var(--green);margin:0 0 10px}
+
+/* race cards */
+.dd-app .races{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border:0;padding:0;margin:0}
+.dd-app .race{position:relative}
+.dd-app .race input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dd-app .race label{display:block;height:100%;background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dd-app .race input:checked+label{border-color:var(--red);box-shadow:0 0 0 3px rgba(195,16,28,.14)}
+.dd-app .race .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:999px;padding:3px 10px}
+.dd-app .race .tag.road{background:var(--gold)}
+.dd-app .race .km{display:block;font-family:var(--serif);font-weight:800;font-size:46px;line-height:1;color:var(--red);margin:10px 0 2px}
+.dd-app .race .km small{font-size:22px;color:var(--green);margin-left:2px}
+.dd-app .race .fee{display:block;color:var(--muted);font-size:15px}
+.dd-app .race .pick{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--green)}
+.dd-app .race input:checked+label .pick::before{content:"✓ ";color:var(--red)}
+
+/* form */
+.dd-app form{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 30px;box-shadow:0 6px 22px rgba(90,40,10,.07)}
+.dd-app fieldset.grp{border:0;padding:0;margin:0 0 28px}
+.dd-app .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.dd-app .field{display:flex;flex-direction:column}
+.dd-app .field.full{grid-column:1/-1}
+.dd-app label.l{font-weight:600;margin-bottom:5px;color:var(--ink)}
+.dd-app .req{color:var(--red)}
+.dd-app .opt{color:var(--muted);font-weight:400;font-size:14px}
+.dd-app input[type=text],.dd-app input[type=email],.dd-app input[type=tel],.dd-app input[type=date],.dd-app select,.dd-app textarea{
+  font:inherit;color:var(--ink);background:#fffdf9;border:1.5px solid #d9c8b2;border-radius:10px;padding:12px 13px;width:100%}
+.dd-app textarea{min-height:92px;resize:vertical}
+.dd-app input:focus,.dd-app select:focus,.dd-app textarea:focus{border-color:var(--green)}
+.dd-app .field.bad input,.dd-app .field.bad select,.dd-app .field.bad textarea{border-color:var(--err);background:#fff6f6}
+.dd-app .err{display:none;color:var(--err);font-size:14.5px;margin:5px 0 0;font-weight:600}
+.dd-app .field.bad .err,.dd-app .raceerr.bad,.dd-app .checks .bad .err{display:block}
+.dd-app .checks label{display:flex;gap:11px;align-items:flex-start;margin:0 0 12px;font-weight:400;cursor:pointer}
+.dd-app .checks input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--green)}
+.dd-app .raceerr{display:none;color:var(--err);font-weight:600;margin:10px 0 0}
+.dd-app .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.dd-app .note{font-size:14.5px;color:var(--muted)}
+
+/* result */
+.dd-app #dd-result{display:none;margin-top:26px;background:var(--green-l);border:1.5px solid #b7d6bb;border-radius:var(--radius);padding:24px}
+.dd-app #dd-result.show{display:block}
+.dd-app #dd-result h3{margin-bottom:6px}
+.dd-app #dd-result pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #cfe3d1;border-radius:10px;padding:14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.dd-app #dd-result .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+@media (max-width:820px){
+  .dd-app .facts{grid-template-columns:1fr 1fr}
+  .dd-app .races{grid-template-columns:1fr}
+  .dd-app .race .km{font-size:40px}
+}
+@media (max-width:560px){
+  .dd-app{font-size:16.5px;padding:18px 14px 28px}
+  .dd-app .grid{grid-template-columns:1fr}
+  .dd-app form{padding:20px 16px 24px}
+  .dd-app h2{font-size:26px}
+  .dd-app .facts{grid-template-columns:1fr}
+}
+</style>
+
+<div class="dd-app">
+  <!-- Key Facts -->
+  <div class="facts" aria-label="Event details">
+    <div class="fact">
+      <b>Date</b>
+      <span>14 February 2027</span>
+      <small id="dd-countdown" class="count">Race day</small>
+    </div>
+    <div class="fact">
+      <b>Location</b>
+      <span>Dong Dang Commune</span>
+      <small>Lang Son Province, Vietnam</small>
+    </div>
+    <div class="fact">
+      <b>Distances</b>
+      <span>7 km · 13 km · 21 km</span>
+      <small>Road &amp; Borderland Trail</small>
+    </div>
+    <div class="fact">
+      <b>Organizer</b>
+      <span>People’s Committee</span>
+      <small>Dong Dang Commune</small>
+    </div>
+  </div>
+
+  <!-- Application Section -->
+  <div id="dd-apply">
+    <h2>Runner Application</h2>
+    <p class="lead">Choose your race category and complete your registration details below.</p>
+
+    <form id="dd-appForm" novalidate>
+      <!-- 1. Distance Selection -->
+      <fieldset class="grp">
+        <legend><h3>1. Choose Your Distance <span class="req">*</span></h3></legend>
+        <div class="races">
+          <div class="race">
+            <input type="radio" name="distance" id="dd-dist7" value="7 km (Fun Run / Road)">
+            <label for="dd-dist7">
+              <span class="tag road">Community Run</span>
+              <span class="km">7<small>km</small></span>
+              <span class="fee">Beginner-friendly scenic route</span>
+              <span class="pick">Select 7 km</span>
+            </label>
+          </div>
+          <div class="race">
+            <input type="radio" name="distance" id="dd-dist13" value="13 km (Borderland Trail)">
+            <label for="dd-dist13">
+              <span class="tag">Trail Challenge</span>
+              <span class="km">13<small>km</small></span>
+              <span class="fee">Rolling hills &amp; village paths</span>
+              <span class="pick">Select 13 km</span>
+            </label>
+          </div>
+          <div class="race">
+            <input type="radio" name="distance" id="dd-dist21" value="21 km (Half Marathon Trail)">
+            <label for="dd-dist21">
+              <span class="tag">Half Marathon</span>
+              <span class="km">21<small>km</small></span>
+              <span class="fee">Full borderland mountain ridge</span>
+              <span class="pick">Select 21 km</span>
+            </label>
+          </div>
+        </div>
+        <div class="raceerr" id="dd-raceErr">Please choose one race distance before submitting.</div>
+      </fieldset>
+
+      <!-- 2. Runner Information -->
+      <fieldset class="grp">
+        <legend><h3>2. Runner Information</h3></legend>
+        <div class="grid">
+          <div class="field" id="dd-f-name">
+            <label class="l" for="dd-fullName">Full Name (as on ID / Passport) <span class="req">*</span></label>
+            <input type="text" id="dd-fullName" name="fullName" autocomplete="name" required>
+            <div class="err">Please enter your full name.</div>
+          </div>
+
+          <div class="field" id="dd-f-dob">
+            <label class="l" for="dd-dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dd-dob" name="dob" required>
+            <div class="err">Please select your date of birth.</div>
+          </div>
+
+          <div class="field" id="dd-f-gender">
+            <label class="l" for="dd-gender">Gender <span class="req">*</span></label>
+            <select id="dd-gender" name="gender" required>
+              <option value="">-- Select --</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <div class="err">Please select your gender category.</div>
+          </div>
+
+          <div class="field" id="dd-f-nation">
+            <label class="l" for="dd-nationality">Nationality <span class="req">*</span></label>
+            <input type="text" id="dd-nationality" name="nationality" value="Vietnam" required>
+            <div class="err">Please enter your nationality.</div>
+          </div>
+
+          <div class="field" id="dd-f-id">
+            <label class="l" for="dd-idNumber">CCCD / Passport Number <span class="req">*</span></label>
+            <input type="text" id="dd-idNumber" name="idNumber" required>
+            <div class="err">Please enter your ID or passport number.</div>
+          </div>
+
+          <div class="field" id="dd-f-shirt">
+            <label class="l" for="dd-shirtSize">Finisher / Event Shirt Size <span class="req">*</span></label>
+            <select id="dd-shirtSize" name="shirtSize" required>
+              <option value="">-- Select Size --</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="2XL">2XL</option>
+            </select>
+            <div class="err">Please select a shirt size.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. Contact & Emergency -->
+      <fieldset class="grp">
+        <legend><h3>3. Contact &amp; Emergency Details</h3></legend>
+        <div class="grid">
+          <div class="field" id="dd-f-email">
+            <label class="l" for="dd-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="dd-email" name="email" autocomplete="email" required>
+            <div class="err">Please enter a valid email address.</div>
+          </div>
+
+          <div class="field" id="dd-f-phone">
+            <label class="l" for="dd-phone">Phone / Zalo / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="dd-phone" name="phone" autocomplete="tel" required>
+            <div class="err">Please enter a contact phone number.</div>
+          </div>
+
+          <div class="field" id="dd-f-emgName">
+            <label class="l" for="dd-emgName">Emergency Contact Name <span class="req">*</span></label>
+            <input type="text" id="dd-emgName" name="emgName" required>
+            <div class="err">Please enter an emergency contact person.</div>
+          </div>
+
+          <div class="field" id="dd-f-emgPhone">
+            <label class="l" for="dd-emgPhone">Emergency Contact Phone <span class="req">*</span></label>
+            <input type="tel" id="dd-emgPhone" name="emgPhone" required>
+            <div class="err">Please enter an emergency phone number.</div>
+          </div>
+
+          <div class="field full">
+            <label class="l" for="dd-club">Running Club / Team <span class="opt">(optional)</span></label>
+            <input type="text" id="dd-club" name="club" placeholder="e.g., Lang Son Runners">
+          </div>
+
+          <div class="field full">
+            <label class="l" for="dd-medical">Medical Notes or Allergies <span class="opt">(optional)</span></label>
+            <textarea id="dd-medical" name="medical" placeholder="Any medical conditions, medications, or allergies organizers should know about"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Waiver & Declarations -->
+      <fieldset class="grp checks">
+        <legend><h3>4. Health &amp; Safety Declaration</h3></legend>
+        <div id="dd-f-waiver">
+          <label>
+            <input type="checkbox" id="dd-waiver" name="waiver" required>
+            <span>I confirm that I am physically fit to participate in <strong>Colors of the Borderland – Dong Dang 2027</strong> and agree to follow all race rules and safety instructions from the organizers. <span class="req">*</span></span>
+          </label>
+          <div class="err">You must accept the health and safety declaration to register.</div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn">Generate Application Summary</button>
+        <button type="reset" class="btn ghost">Clear Form</button>
+        <span class="note">Fields marked <span class="req">*</span> are required.</span>
+      </div>
+
+      <!-- Submission Summary Box -->
+      <div id="dd-result" role="region" aria-live="polite">
+        <h3>Application Summary Ready</h3>
+        <p class="note">Review your details below, then copy or download your registration summary to send to the organizing team.</p>
+        <pre id="dd-summaryText"></pre>
+        <div class="row">
+          <button type="button" class="btn sm" id="dd-copyBtn">Copy Summary</button>
+          <button type="button" class="btn ghost sm" id="dd-downloadBtn">Download .txt</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const raceDate = new Date("2027-02-14T06:00:00+07:00");
+  const cdEl = document.getElementById("dd-countdown");
+  function updateCountdown(){
+    if(!cdEl) return;
+    const diff = raceDate - new Date();
+    if(diff <= 0){ cdEl.textContent = "Race day!"; return; }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    cdEl.textContent = days + " days to go";
+  }
+  updateCountdown();
+
+  const form = document.getElementById("dd-appForm");
+  const resultBox = document.getElementById("dd-result");
+  const summaryText = document.getElementById("dd-summaryText");
+
+  function setError(wrapperId, isBad){
+    const el = document.getElementById(wrapperId);
+    if(el) el.classList.toggle("bad", isBad);
+    return !isBad;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const dist = form.querySelector('input[name="distance"]:checked');
+    const raceErr = document.getElementById("dd-raceErr");
+    raceErr.classList.toggle("bad", !dist);
+    if(!dist) valid = false;
+
+    const fullName = document.getElementById("dd-fullName").value.trim();
+    const dob = document.getElementById("dd-dob").value;
+    const gender = document.getElementById("dd-gender").value;
+    const nationality = document.getElementById("dd-nationality").value.trim();
+    const idNumber = document.getElementById("dd-idNumber").value.trim();
+    const shirtSize = document.getElementById("dd-shirtSize").value;
+    const email = document.getElementById("dd-email").value.trim();
+    const phone = document.getElementById("dd-phone").value.trim();
+    const emgName = document.getElementById("dd-emgName").value.trim();
+    const emgPhone = document.getElementById("dd-emgPhone").value.trim();
+    const club = document.getElementById("dd-club").value.trim() || "None";
+    const medical = document.getElementById("dd-medical").value.trim() || "None";
+    const waiver = document.getElementById("dd-waiver").checked;
+
+    valid &= setError("dd-f-name", !fullName);
+    valid &= setError("dd-f-dob", !dob);
+    valid &= setError("dd-f-gender", !gender);
+    valid &= setError("dd-f-nation", !nationality);
+    valid &= setError("dd-f-id", !idNumber);
+    valid &= setError("dd-f-shirt", !shirtSize);
+    valid &= setError("dd-f-email", !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    valid &= setError("dd-f-phone", !phone);
+    valid &= setError("dd-f-emgName", !emgName);
+    valid &= setError("dd-f-emgPhone", !emgPhone);
+    valid &= setError("dd-f-waiver", !waiver);
+
+    if(!valid){
+      const firstBad = form.querySelector(".bad");
+      if(firstBad) firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+
+    const lines = [
+      "DONG DANG TRAIL RUN 2027 – RUNNER APPLICATION",
+      "============================================",
+      "Distance:          " + dist.value,
+      "Full Name:         " + fullName,
+      "Date of Birth:     " + dob,
+      "Gender:            " + gender,
+      "Nationality:       " + nationality,
+      "ID / Passport:     " + idNumber,
+      "Shirt Size:        " + shirtSize,
+      "Email:             " + email,
+      "Phone/Zalo:        " + phone,
+      "Emergency Contact: " + emgName + " (" + emgPhone + ")",
+      "Club / Team:       " + club,
+      "Medical Notes:     " + medical,
+      "Submitted At:      " + new Date().toLocaleString()
+    ];
+
+    summaryText.textContent = lines.join("\n");
+    resultBox.classList.add("show");
+    resultBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  form.addEventListener("reset", function(){
+    resultBox.classList.remove("show");
+    form.querySelectorAll(".bad").forEach(el => el.classList.remove("bad"));
+  });
+
+  document.getElementById("dd-copyBtn").addEventListener("click", function(){
+    navigator.clipboard.writeText(summaryText.textContent).then(() => {
+      this.textContent = "Copied!";
+      setTimeout(() => { this.textContent = "Copy Summary"; }, 2000);
+    });
+  });
+
+  document.getElementById("dd-downloadBtn").addEventListener("click", function(){
+    const blob = new Blob([summaryText.textContent], {type:"text/plain;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "DongDang2027-Application.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+</script>
