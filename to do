@@ -1,0 +1,12 @@
+# Post-Dec 27 Migration Plan (vietnamtrail.run)
+
+1. **Domain:** Register `vietnamtrail.run` on Cloudflare Registrar (check `.run` renewal rate).
+2. **GitHub Folder Structure:**
+   - Move Dec 27 event files into `/events/dec-27/` (update any relative CSS/image links).
+   - Create new portal homepage at root `index.html` (with `<title>` and `<meta name="description">` covering both trail runs and road races).
+   - Add `about.html` and `contact.html` from Jimdo.
+3. **DNS & Custom Domain:**
+   - Add `vietnamtrail.run` in GitHub Repo **Settings → Pages → Custom domain**.
+   - Point Cloudflare DNS A records (`185.199.108.153` – `185.199.111.153`) and `www` CNAME to `<username>.github.io`.
+   - Set up free email forwarding on Cloudflare (e.g., `info@vietnamtrail.run`).
+4. **Jimdo Handoff:** Put a temporary redirect banner on Jimdo pointing to `https://vietnamtrail.run`, then archive/cancel Jimdo.
