@@ -94,6 +94,17 @@ html[lang=ja] .grid3 h3,html[lang=ja] .grid4 h3{font-size:18px}
 @media(max-width:760px){.grid3,.grid4{grid-template-columns:1fr}
  table.cal,.cal thead,.cal tbody,.cal tr,.cal td{display:block}.cal thead{display:none}
  .cal tr{border-top:1px solid var(--line);padding:10px 4px}.cal td{border:0;padding:3px 12px}.cal td.d{white-space:normal}}
+
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.podium img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.gallery .ph{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:var(--green-l)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.gallery .ph:hover img{transform:scale(1.04)}
+.btn.off{opacity:.55;pointer-events:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:760px){.podium{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -106,7 +117,7 @@ html[lang=ja] .grid3 h3,html[lang=ja] .grid4 h3{font-size:18px}
    <a class="l" href="#calendar" data-i18n="nav_cal">Calendar</a>
    <a class="l" href="#why" data-i18n="nav_why">Why Vietnam</a>
    <a class="l" href="#contact" data-i18n="nav_contact">Contact</a>
-   <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></span>
+   <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="vi" aria-pressed="false">VI</button></span>
   </nav>
  </header>
  <main id="top">
@@ -147,10 +158,29 @@ html[lang=ja] .grid3 h3,html[lang=ja] .grid4 h3{font-size:18px}
   <p class="lead" data-i18n="res_lead">Race-day results and news.</p>
   <article class="card" style="padding:22px 26px">
    <span class="tag" data-i18n="res_tag">27 Dec 2026</span>
-   <h3 data-i18n="res_h3">Dinh Lap Ecotrail 2026 – instant results</h3>
-   <p style="margin:0 0 16px;color:#4b443d" data-i18n="res_p">Instant results are published on race day on our results page. Later results and news will be posted here.</p>
-   <div class="btns"><a class="btn" href="https://vietnamtrail.jimdofree.com/" target="_blank" rel="noopener" data-i18n="res_btn">Open instant results</a></div>
+   <h3 data-i18n="res_h3">Dinh Lap Ecotrail 2026 – final results</h3>
+   <p style="margin:0 0 16px;color:#4b443d" data-i18n="res_p">Thank you to all runners, volunteers and the people of Dinh Lap. Here are the winners and the full results of the 7K, 13K and 21K.</p>
+   <div class="podium">
+    <a href="dl26-top-7km.jpg"><img loading="lazy" src="dl26-top-7km.jpg" alt="7 km"></a>
+    <a href="dl26-top-13km.jpg"><img loading="lazy" src="dl26-top-13km.jpg" alt="13 km"></a>
+    <a href="dl26-top-21km.jpg"><img loading="lazy" src="dl26-top-21km.jpg" alt="21 km"></a>
+   </div>
+   <h3 style="font-size:19px;margin-top:22px" data-i18n="full_h">Full results (images)</h3>
+   <div class="btns">
+    <a class="btn ghost" href="dl26-7km-full-1.jpg">7 km · 1</a><a class="btn ghost" href="dl26-7km-full-2.jpg">7 km · 2</a>
+    <a class="btn ghost" href="dl26-13km-full-1.jpg">13 km · 1</a><a class="btn ghost" href="dl26-13km-full-2.jpg">13 km · 2</a>
+    <a class="btn ghost" href="dl26-21km-full-1.jpg">21 km</a>
+   </div>
+   <p class="note" data-i18n="res_note">Timing was interrupted by a power failure. Runners without a recorded time are not listed. Kết quả cuối cùng.</p>
+   <div class="btns" style="margin-top:18px">
+    <a class="btn" id="b-cert" href="https://vietnamtrail.jimdofree.com/" target="_blank" rel="noopener" data-i18n="b_cert">Results and certificates (PDF)</a>
+    <a class="btn ghost" id="b-photos" href="#" data-link="photos" data-i18n="b_photos">All photos (Google Photos)</a>
+    <a class="btn ghost" id="b-video" href="#" data-link="video" data-i18n="b_video">Video (YouTube)</a>
+   </div>
   </article>
+  <h3 style="margin-top:28px" data-i18n="gal_h">Photos from the finish line</h3>
+  <div class="gallery"><a href="dinh-lap-2026-01.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-01.jpg" alt=""></a><a href="dinh-lap-2026-02.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-02.jpg" alt=""></a><a href="dinh-lap-2026-03.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-03.jpg" alt=""></a><a href="dinh-lap-2026-04.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-04.jpg" alt=""></a><a href="dinh-lap-2026-05.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-05.jpg" alt=""></a><a href="dinh-lap-2026-06.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-06.jpg" alt=""></a><a href="dinh-lap-2026-07.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-07.jpg" alt=""></a><a href="dinh-lap-2026-08.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-08.jpg" alt=""></a><a href="dinh-lap-2026-09.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-09.jpg" alt=""></a><a href="dinh-lap-2026-10.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-10.jpg" alt=""></a><a href="dinh-lap-2026-11.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-11.jpg" alt=""></a><a href="dinh-lap-2026-12.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-12.jpg" alt=""></a><a href="dinh-lap-2026-13.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-13.jpg" alt=""></a><a href="dinh-lap-2026-14.jpg" class="ph"><img loading="lazy" src="dinh-lap-2026-14.jpg" alt=""></a></div>
+  <p class="note" data-i18n="gal_note">More photos from the course will follow. Tap a photo to enlarge.</p>
 
   <h2 id="calendar" data-i18n="cal_h">Vietnam race calendar 2027</h2>
   <p class="lead" data-i18n="cal_lead">A selection of well-known races, with our own events highlighted.</p>
@@ -208,8 +238,8 @@ const T = {
 en:{
  title:"Running in Vietnam – Ecomarathon",
  nav_res:"Results",res_h:"Results",res_lead:"Race-day results and news.",res_tag:"27 Dec 2026",
- res_h3:"Dinh Lap Ecotrail 2026 – instant results",
- res_p:"Instant results are published on race day on our results page. Later results and news will be posted here.",res_btn:"Open instant results",
+ res_h3:"Dinh Lap Ecotrail 2026 – final results",
+ res_p:"Thank you to all runners, volunteers and the people of Dinh Lap. Here are the winners and the full results of the 7K, 13K and 21K.",full_h:"Full results (images)",res_note:"Timing was interrupted by a power failure. Runners without a recorded time are not listed. Kết quả cuối cùng.",b_cert:"Results and certificates (PDF)",b_photos:"All photos (Google Photos)",b_video:"Video (YouTube)",gal_h:"Photos from the finish line",gal_note:"More photos from the course will follow. Tap a photo to enlarge.",
  nav_races:"Our races",nav_cal:"Calendar",nav_why:"Why Vietnam",nav_contact:"Contact",
  hero_alt:"Misty mountain in northern Vietnam",
  hero_h:"Run Vietnam",
@@ -254,8 +284,8 @@ en:{
 ja:{
  title:"ベトナムを走ろう – エコマラソン",
  nav_res:"結果",res_h:"結果",res_lead:"大会当日の結果とお知らせです。",res_tag:"2026年12月27日",
- res_h3:"ディンラップ・エコトレイル 2026 ― 速報結果",
- res_p:"大会当日の速報結果は、結果ページで公開します。その後の結果やお知らせは、このページに掲載します。",res_btn:"速報結果を見る",
+ res_h3:"ディンラップ・エコトレイル 2026 ― 最終結果",
+ res_p:"ご参加の皆さん、ボランティアの皆さん、ディンラップの皆さん、ありがとうございました。7km・13km・21kmの上位入賞者と全結果です。",full_h:"全結果（画像）",res_note:"停電のため計測が中断しました。記録のないランナーは掲載していません。Kết quả cuối cùng（最終結果）。",b_cert:"結果と完走証（PDF）",b_photos:"写真すべて（Google フォト）",b_video:"動画（YouTube）",gal_h:"フィニッシュ会場の写真",gal_note:"コースの写真も追って掲載します。写真をタップすると拡大します。",
  nav_races:"私たちの大会",nav_cal:"カレンダー",nav_why:"ベトナムの魅力",nav_contact:"お問い合わせ",
  hero_alt:"ベトナム北部の霧に包まれた山",
  hero_h:"ベトナムを走ろう",
@@ -296,6 +326,56 @@ ja:{
  c_mail:"メール",c_en:"英語・日本語",c_vi:"ベトナム語",
  c_qr:"QRコードでチャット、またはInstagramをフォローしてください。",qr_alt:"QRコード：LINE、WhatsApp、WeChat、Zalo、Instagram @ecomarathonjapan",
  days:n=>n>1?"開催まであと"+n+"日":(n===1?"開催まであと1日":(n===0?"いよいよ大会当日！":"")),
+},
+vi:{
+ title:"Chạy bộ ở Việt Nam – Ecomarathon",
+ nav_res:"Kết quả",res_h:"Kết quả",res_lead:"Kết quả và tin tức ngày thi đấu.",res_tag:"27/12/2026",
+ res_h3:"Dinh Lap Ecotrail 2026 – kết quả cuối cùng",
+ res_p:"Cảm ơn tất cả vận động viên, tình nguyện viên và bà con Đình Lập. Dưới đây là các vận động viên xuất sắc nhất và toàn bộ kết quả cự ly 7K, 13K và 21K.",
+ full_h:"Toàn bộ kết quả (hình ảnh)",
+ res_note:"Hệ thống bấm giờ bị gián đoạn do mất điện. Những vận động viên không có thời gian ghi nhận sẽ không có tên trong danh sách. Kết quả cuối cùng.",
+ b_cert:"Kết quả và giấy chứng nhận (PDF)",b_photos:"Tất cả ảnh (Google Photos)",b_video:"Video (YouTube)",
+ gal_h:"Ảnh tại vạch đích",gal_note:"Ảnh trên đường chạy sẽ được bổ sung sau. Chạm vào ảnh để phóng to.",
+ nav_races:"Giải chạy của chúng tôi",nav_cal:"Lịch giải",nav_why:"Vì sao chạy ở Việt Nam",nav_contact:"Liên hệ",
+ hero_alt:"Núi sương mù ở miền Bắc Việt Nam",
+ hero_h:"Chạy cùng Việt Nam",
+ hero_p:"Chạy trail, chạy đường nhựa và các giải cộng đồng, từ vùng núi sương mù phía Bắc đến miền Nam đầy nắng. Tìm một giải chạy, lên kế hoạch chuyến đi và chạy cùng người dân địa phương.",
+ races_h:"Các giải chạy của Ecomarathon",races_lead:"Các giải chạy cộng đồng do chúng tôi tổ chức cùng Ủy ban nhân dân địa phương.",
+ dd_alt:"Sắc màu biên giới – Đồng Đăng 2027",
+ dd_tag:"Đang mở đăng ký",
+ dd_h:"Dong Dang Trail Run 2027<br>“Sắc màu biên giới”",
+ m_date:"Ngày",m_where:"Địa điểm",m_org:"Đơn vị chủ quản",
+ dd_date:"Chủ nhật, 14 tháng 2 năm 2027",
+ dd_where:"Xã Đồng Đăng, tỉnh Lạng Sơn",
+ dd_org:"Ủy ban nhân dân xã Đồng Đăng",
+ d5:"5K đường nhựa",d15:"15K trail",d25:"25K trail",
+ apply:"Đăng ký ngay",apply_note:"Mẫu đăng ký bằng tiếng Anh.",
+ dl_tag:"Dự kiến · chưa xác định ngày",
+ dl_h:"Dinh Lap Ecotrail – mùa giải tiếp theo",
+ dl_p:"Chúng tôi hy vọng sẽ trở lại Đình Lập vào tháng 6 năm 2027. Ngày tổ chức và cự ly sẽ được thông báo tại đây sau khi thống nhất với xã.",
+ cal_h:"Lịch giải chạy Việt Nam 2027",cal_lead:"Một số giải chạy nổi tiếng, các giải do chúng tôi tổ chức được tô màu.",
+ th_date:"Ngày",th_race:"Giải chạy",th_place:"Địa điểm",th_type:"Loại",
+ c1_d:"8–10/1",c1_p:"Đà Lạt, Lâm Đồng",t_trail:"Trail",
+ c2_d:"16/1",c2_p:"Mộc Châu",t_trail2:"Trail",
+ c3_d:"14/2",c3_p:"Đồng Đăng, Lạng Sơn",t_mix:"Đường nhựa & trail",us:"Ecomarathon",
+ c4_d:"Tháng 6 (dự kiến)",c4_p:"Đình Lập, Lạng Sơn",t_trail3:"Trail",us2:"Ecomarathon",
+ c5_d:"23–26/9",c5_p:"Sa Pa, Lào Cai",t_trail4:"Trail",
+ c6_d:"3/10",c6_p:"Hà Nội",t_road:"Đường nhựa",
+ cal_note:"Các giải không có nhãn Ecomarathon do đơn vị khác tổ chức. Ngày tháng lấy từ nguồn công khai và có thể thay đổi, vì vậy vui lòng xác nhận trên trang web chính thức của ban tổ chức trước khi đặt chỗ.",
+ why_h:"Vì sao chạy ở Việt Nam?",
+ w1_h:"Phong cảnh",w1_p:"Dãy núi cao, ruộng bậc thang, núi đá vôi và bờ biển dài, tất cả trong một đất nước.",
+ w2_h:"Sự chào đón của người dân",w2_p:"Nhiều giải chạy đi qua các bản làng và do cộng đồng đón tiếp, nên chuyến đi của bạn góp phần hỗ trợ người dân nơi đó.",
+ w3_h:"Ẩm thực và văn hóa",w3_p:"Thưởng thức món ăn từng vùng và biến giải chạy thành một chuyến đi, dù chỉ cuối tuần hay hai tuần.",
+ w4_h:"Cho mọi vận động viên",w4_p:"Từ 5K cho người mới bắt đầu đến siêu giải 100 dặm, luôn có vạch xuất phát phù hợp với từng trình độ.",
+ when_h:"Thời điểm nên chạy",when_lead:"Việt Nam dài khoảng 1.600 km nên mùa chạy tốt nhất tùy theo vùng. Hướng dẫn thông thường từ các nguồn du lịch:",
+ s1_h:"Miền Bắc",s1_p:"Mát và khô từ khoảng tháng 10 đến tháng 4. Mùa xuân (tháng 3–5) và đầu thu (tháng 9–10) được ưa chuộng. Đêm đông ở vùng cao có thể lạnh gần 0 độ, hãy mang nhiều lớp áo.",
+ s2_h:"Miền Trung",s2_p:"Thường tốt nhất từ khoảng tháng 2 đến tháng 5. Bão nhiều nhất từ tháng 8 đến tháng 11.",
+ s3_h:"Miền Nam",s3_p:"Ấm quanh năm, mùa khô từ khoảng tháng 12 đến tháng 4 và mùa mưa từ tháng 6 đến tháng 11.",
+ contact_h:"Giới thiệu và liên hệ",
+ about_p:"Ecomarathon tổ chức các sự kiện chạy bộ gắn kết mọi người, cùng tận hưởng thiên nhiên và lòng hiếu khách địa phương. Tại Việt Nam, chúng tôi hợp tác với cộng đồng để các giải chạy hỗ trợ chính nơi đăng cai. Mọi câu hỏi về đăng ký, tình nguyện hoặc tài trợ đều được hoan nghênh.",
+ c_mail:"Email",c_en:"Tiếng Anh / Tiếng Nhật",c_vi:"Tiếng Việt",
+ c_qr:"Quét mã để trò chuyện với chúng tôi hoặc theo dõi trên Instagram.",qr_alt:"Mã QR: LINE, WhatsApp, WeChat, Zalo và Instagram @ecomarathonjapan",
+ days:n=>n>1?"Còn "+n+" ngày":(n===1?"Còn 1 ngày":(n===0?"Hôm nay là ngày thi đấu!":"")),
 }};
 function setLang(l){
   if(!T[l]) l="en";
@@ -313,9 +393,16 @@ document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",
 (function(){
   let l=null;
   try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")}catch(e){}
-  if(!l) l=(navigator.language||"").toLowerCase().startsWith("ja")?"ja":"en";
+  if(!l) {const nl=(navigator.language||"").toLowerCase(); l=nl.startsWith("ja")?"ja":nl.startsWith("vi")?"vi":"en";}
   setLang(l);
 })();
+
+const LINKS={photos:"",video:""}; // paste the Google Photos and YouTube links between the quotes
+document.querySelectorAll("[data-link]").forEach(b=>{const u=LINKS[b.dataset.link]; if(u){b.href=u;b.target="_blank";b.rel="noopener"} else {b.classList.add("off");b.setAttribute("aria-disabled","true");b.removeAttribute("href")}});
+const lb=document.createElement("div");lb.id="lb";lb.innerHTML="<img alt=''>";document.body.appendChild(lb);
+lb.addEventListener("click",()=>lb.classList.remove("on"));
+document.querySelectorAll(".gallery a,.podium a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();lb.firstChild.src=a.href;lb.classList.add("on")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
 </script>
 </body>
 </html>
